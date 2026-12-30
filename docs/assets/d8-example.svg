@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="482" viewBox="0 0 1200 482" role="img" aria-labelledby="title desc">
+  <title id="title">Hydro D8 合成示例：同一张流向图，三类汇流路径</title>
+  <desc id="desc">七列三行，左侧九格汇入双格闭环。中间三格指向掩膜外的斜纹格，随后重入。右侧八格在域内到达出口。</desc>
+  <defs>
+    <g id="arrow" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-23 0H23M6 -16L23 0 6 16"/>
+    </g>
+    <pattern id="gap" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="14" height="14" fill="#f3f6f9"/>
+      <path d="M0 0V14" stroke="#cbd5de" stroke-width="5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="482" rx="14" fill="#f5f8fa"/>
+  <g transform="translate(46 61)">
+    <rect width="756" height="324" fill="#c7e8e2"/>
+    <rect width="324" height="324" fill="#f8deda"/>
+    <rect x="108" width="216" height="108" fill="#b43f36"/>
+    <rect x="324" width="108" height="324" fill="#e3dcfa"/>
+    <rect x="432" y="108" width="108" height="108" fill="url(#gap)"/>
+    <rect x="648" y="108" width="108" height="108" fill="#116863"/>
+    <path d="M108 0V324M216 0V324M324 0V324M432 0V324M540 0V324M648 0V324M0 108H756M0 216H756" fill="none" stroke="white" stroke-width="4"/>
+    <g stroke="#843631">
+      <use xlink:href="#arrow" transform="translate(54 54)"/>
+      <use xlink:href="#arrow" transform="translate(54 162) rotate(-45)"/>
+      <use xlink:href="#arrow" transform="translate(162 162) rotate(-90)"/>
+      <use xlink:href="#arrow" transform="translate(270 162) rotate(-135)"/>
+      <use xlink:href="#arrow" transform="translate(54 270) rotate(-90)"/>
+      <use xlink:href="#arrow" transform="translate(162 270) rotate(-90)"/>
+      <use xlink:href="#arrow" transform="translate(270 270) rotate(-90)"/>
+    </g>
+    <g stroke="white">
+      <use xlink:href="#arrow" transform="translate(162 54) scale(1.2)"/>
+      <use xlink:href="#arrow" transform="translate(270 54) rotate(180) scale(1.2)"/>
+    </g>
+    <g stroke="#6650a1">
+      <use xlink:href="#arrow" transform="translate(378 54) rotate(45)"/>
+      <use xlink:href="#arrow" transform="translate(378 162)"/>
+      <use xlink:href="#arrow" transform="translate(378 270) rotate(-45)"/>
+    </g>
+    <use xlink:href="#arrow" stroke="#68798a" transform="translate(486 162)"/>
+    <g stroke="#116863">
+      <use xlink:href="#arrow" transform="translate(486 54) rotate(45)"/>
+      <use xlink:href="#arrow" transform="translate(594 54) rotate(45)"/>
+      <use xlink:href="#arrow" transform="translate(702 54) rotate(90)"/>
+      <use xlink:href="#arrow" transform="translate(594 162)"/>
+      <use xlink:href="#arrow" transform="translate(486 270) rotate(-45)"/>
+      <use xlink:href="#arrow" transform="translate(594 270) rotate(-45)"/>
+      <use xlink:href="#arrow" transform="translate(702 270) rotate(-90)"/>
+    </g>
+    <circle cx="702" cy="162" r="21" stroke="white" stroke-width="7" fill="none"/>
+    <circle cx="702" cy="162" r="7" fill="white"/>
+  </g>
+  <g font-family="'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-weight="600">
+    <g font-size="38">
+      <text x="855" y="117" fill="#96352f">9 格汇入闭环</text>
+      <text x="855" y="225" fill="#5b438d">3 格离域重入</text>
+      <text x="855" y="333" fill="#0a6560">8 格域内到达</text>
+    </g>
+    <g fill="#465967" font-size="25" font-weight="400">
+      <text x="855" y="154">深红两格互相指向</text>
+      <text x="855" y="262">先经过掩膜外的格子</text>
+      <text x="855" y="370">包含出口格本身</text>
+      <text x="46" y="440">7 × 3 合成栅格</text>
+      <rect x="329" y="415" width="30" height="30" fill="url(#gap)" stroke="#8799a6"/>
+      <text x="374" y="440">掩膜外</text>
+      <circle cx="621" cy="430" r="12" stroke="#116863" stroke-width="4" fill="none"/>
+      <circle cx="621" cy="430" r="4" fill="#116863"/>
+      <text x="649" y="440">出口 (256)</text>
+    </g>
+  </g>
+</svg>

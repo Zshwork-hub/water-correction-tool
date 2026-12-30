@@ -1,52 +1,70 @@
-# Python cache
+# Python / editors
 __pycache__/
 *.py[cod]
-*.pyo
 *.pyd
-
-# Virtual environments / IDE
-.venv/
+.pytest_cache/
+.coverage
+.venv*/
 venv/
 env/
 .idea/
 .vscode/
 
-# Build outputs
-build/
-dist/
-tools/
-*.spec.bak
-water_correction_tool_v1.spec
-
-# Runtime user/session data
-user_data/
-*.waterproj
-*.waterproj.npz
-water_correction_log.csv
-
-# Local test/output folders
-ceshi/
-
-# Root-level working notes copied into docs/
+# Local environments, credentials and notes
+.env
+.env.*
+*.pem
+*.key
+/*recovery*codes*.txt
+/.codex-*/
+/.codex-source-*.py
+/.superpowers/
+/local/
+/tools/
+/测试/
+/ceshi/
 /项目总说明.md
-/V2.0发布说明.md
-/V2.0审查与优化记录.md
 /记录.md
 
-# GIS data and large local datasets
+# Local inputs, generated results and QGIS projects
+/data/
+/Basics*/
+*.json
 *.asc
 *.shp
 *.shx
 *.dbf
 *.prj
+*.qpj
 *.cpg
 *.sbn
 *.sbx
-*.qpj
+*.tfw
 *.fix
 *.xml
-重庆/
+*.tif
+*.tiff
+*.ovr
+*.gpkg
+*.gpkg-*
+*.qgs
+*.qgz
+*.qgd
+*.npz
+*.npy
+*.nc
+*.csv
+*.xlsx
 
-# OS files
+# Build products and desktop application state
+build/
+dist/
+*.zip
+*.exe
+*.spec.bak
+user_data/
+*.waterproj
+*.waterproj.npz
+water_correction_log.csv
 .DS_Store
 Thumbs.db

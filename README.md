@@ -1,98 +1,50 @@
-# 水系订正工具
+# Hydro D8 · QGIS 水文网络检查
 
-水系订正工具是一个 Windows 桌面应用，用于对河道 ASC 栅格和 D8 流向 ASC 栅格进行人工可视化订正，并以 SHP 水系线作为参考。
+在 QGIS 中检查 D8 流向栅格，定位闭环、首次离开掩膜的位置，以及能在域内到达指定断面的上游区域。**只读输入，不自动改写流向。**
 
-当前稳定发布：V2.2.0
+[安装与参数](qgis_plugin/README.md) · [合成示例](scripts/create_demo.py) · [开发与测试](docs/项目总说明.md) · [Windows 桌面版](https://github.com/Zshwork-hub/water-correction-tool/tree/desktop)
 
-V2.2.0 是维护稳定版本，重点是代码维护、状态统一、渲染拆分和项目持久化测试加固。本地 EXE 打包和 smoke test 已通过。
+![7 × 3 合成示例。九个起点汇入左侧双格环，三个起点经掩膜外的格子再进入有效域，其余八格在域内到达出口。](docs/assets/d8-example.svg)
 
-## 主要功能
+上图只有 **2 格**互相指向，但有 **9 个起点**最终进入这个环。另一侧的 3 条路径虽然也能到达出口，却必须先离开掩膜。两个工具分别回答这两类问题。
 
-- 加载河道 ASC、流向 ASC 和水系 SHP。
-- 河道模式：画笔、橡皮擦、矢量批量修正。
-- 流向模式：左键改方向、右键选中像元后应用方向。
-- 流向辅助：锁定局部河道、设出口、预览并应用河道流向、预览并应用周边汇流。
-- 汇流范围面 SHP：独立加载、边界显示、颜色/线宽设置、面内河道锁定、范围内周边汇流预览和最大距离限制。
-- 撤销/重做、版本快照、自动保存、崩溃恢复。
-- 中键拖动、滚轮缩放、适配窗口、居中 SHP。
-- 配色预设、网格、比例尺、流向箭头、原始对比。
-- 画笔/橡皮擦快捷键设置。
+| 在处理工具箱搜索 | 适合解决的问题 | 主要输出 |
+|---|---|---|
+| **检查流向网络（D8）** | 哪些格子成环？有多少上游格子受到影响？ | 闭环面、逐格箭头、待核查点、分组统计 |
+| **检查计算域汇流（Mask 与 D8）** | 哪些路径离域又返回？哪些起点能在域内到达目标？ | 关键位置、上游分区、可达统计、可选参考面差异 |
 
-## 开发运行
+## 安装
 
-```powershell
-python water_correction_tool.py
+当前插件版本为 **0.2.1**，已在 Windows 的 QGIS 3.44.14 验证。使用 QGIS 自带的 Python、GDAL 和 NumPy，不需要安装桌面版依赖。暂不支持 QGIS 4。
+
+1. [下载 main 源码](https://github.com/Zshwork-hub/water-correction-tool/archive/refs/heads/main.zip)并解压，或克隆本仓库。在仓库根目录运行以下命令，打包只用 Python 标准库。
+2. 在 QGIS 打开 **插件 → 管理并安装插件 → 从 ZIP 安装**，选择生成的 `dist/hydro_d8-0.2.1.zip`，不要选 GitHub 的源码压缩包。
+3. 在“已安装”中启用 **水文网络检查 Hydro D8** 和 **Processing**，在“处理工具箱”搜索 `D8`。插件不单独添加顶栏按钮。
+
+```bash
+python scripts/package_qgis.py
 ```
 
-首次运行时请选择工作目录。数据文件不随代码仓库发布，请用户自行加载河道 ASC、流向 ASC 和 SHP 文件。
+## 用示例跑一次
 
-## 代码结构
-
-- `water_correction_tool.py`：根目录启动入口。
-- `water_tool/`：桌面应用业务代码包。
-- `tests/`：轻量自动回归测试。
-- `docs/`：项目说明、发布说明和维护计划。
-
-## 依赖安装
-
-```powershell
-pip install -r requirements.txt
+```bash
+python scripts/create_demo.py
 ```
 
-说明：Tkinter 随 Python 安装提供，不写入 `requirements.txt`。
+这会在 `dist/demo/` 生成两张虚构的 ASC 栅格。示例坐标系选 **EPSG:3857**，终点编码选 **256 为出域出口**，输出用临时图层即可。
 
-## 打包
+1. **查闭环**：选择 `flow.asc`，其余输入留空。应找到 1 个双格环，影响 9 个起点。打开闭环属性表，选中该记录并缩放，即可查看箭头。
+2. **查掩膜**：选择相同流向和 `mask.asc`，有效值选“仅值为 1”，保持域外追踪。20 个有效格中，9 格进入闭环、3 格先离域后重入、8 格在域内到达编码终点。
+3. **查断面**：在上一步填入示例目标 `6.5,1.5 [EPSG:3857]`。应有 8 格严格域内可达，包含目标本身。重入路径不计入这 8 格。
 
-```powershell
-python -m PyInstaller water_correction_tool_v2_1.spec --noconfirm
-```
+## 使用真实数据
 
-当前已验证的发布文件：
+- 流向采用 ESRI D8 编码。仅选与输入数据匹配的终点约定，NoData 优先。支持单波段、北向朝上、无旋转的 ASC 和 GeoTIFF。
+- 研究范围只限制网络检查的起点。计算域掩膜则决定有效格，允许整格对齐的裁剪窗口。缺失坐标系时请显式指定，不要照搬示例。
+- 持久化图层分别输出到新的 GeoPackage，运行说明写入新的 JSON。静态连通性不能直接转换为径流量或水量损失。
 
-```text
-dist\水系订正工具_V2.2.0.exe
-```
+详见[输入约定、结果字段和计算上限](qgis_plugin/README.md)。
 
-V2.2 发布前请参考：
+## 旧版去哪了？
 
-- `docs/V2.2工作流测试清单.md`
-- `docs/V2.2发布说明.md`
-
-## 项目保存与导出
-
-保存项目用于继续编辑，会生成：
-
-- `xxx.waterproj`
-- `xxx.waterproj.npz`
-
-其中 `.waterproj` 保存项目配置，`.waterproj.npz` 保存当前编辑后的河道和流向栅格数组。移动项目时请两个文件一起移动。
-
-导出 ASC 才是最终成果输出：
-
-- 当前为“订正河道”模式时，导出当前河道栅格。
-- 当前为“订正流向”模式时，导出当前流向栅格。
-
-## 数据文件说明
-
-本仓库不包含实际业务数据。以下文件默认不会提交到 Git：
-
-- `*.asc`
-- `*.shp`、`*.shx`、`*.dbf`、`*.prj`
-- `build/`
-- `dist/`
-- `user_data/`
-- `.waterproj`、`.waterproj.npz`
-
-## 文档
-
-- `docs/项目总说明.md`
-- `docs/V2.1工作流测试清单.md`
-- `docs/V2.1发布说明.md`
-- `docs/V2.1打包发布清单.md`
-- `docs/V2.2需求池.md`
-- `docs/V2.2维护总结.md`
-- `docs/V2.2工作流测试清单.md`
-- `docs/V2.2发布说明.md`
-- `docs/V2.3_DEM辅助方案.md`
-- `docs/V2.0发布说明.md`
-- `docs/V2.0审查与优化记录.md`
+需要画笔、橡皮擦、版本快照或导出订正后的 ASC，请使用 [Windows 桌面版源码](https://github.com/Zshwork-hub/water-correction-tool/tree/desktop) 或 [V2.2.0 EXE 发布页](https://github.com/Zshwork-hub/water-correction-tool/releases/tag/v2.2.0)。插件与桌面程序独立维护，版本号分别计算。

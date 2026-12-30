@@ -1,0 +1,15 @@
+[general]
+name=水文网络检查 Hydro D8
+description=检查 D8 闭环与终点、Mask 跨界路径和目标出口可达范围。
+about=按影响起点数定位闭环和首次离域格，支持局部流向箭头、计算域与参考面差异、多种终点编码。输入只读。
+version=0.2.1
+qgisMinimumVersion=3.44
+qgisMaximumVersion=3.99
+author=Water Correction Tool contributors
+category=Raster
+tags=hydrology,D8,flow direction,水文,闭环,流向,Mask
+hasProcessingProvider=yes
+experimental=False
+deprecated=False
+repository=https://github.com/Zshwork-hub/water-correction-tool
+tracker=https://github.com/Zshwork-hub/water-correction-tool/issues
