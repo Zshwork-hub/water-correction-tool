@@ -244,7 +244,7 @@ git -c safe.directory=C:/tmp/water-correction-tool-ui-shell-river commit -m "Org
 
 **Files:**
 - Modify: `docs/项目总说明.md`
-- Modify: `docs/V2.2维护总结.md` or current UI maintenance note if required by existing branch conventions
+- Modify: `docs/desktop/v2.2/V2.2维护总结.md` or current UI maintenance note if required by existing branch conventions
 - Test: all `tests/*.py`
 
 - [ ] **Step 1: 运行自动测试**

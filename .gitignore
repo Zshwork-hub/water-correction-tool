@@ -26,6 +26,26 @@ water_correction_log.csv
 
 # Local test/output folders
 ceshi/
+/测试/
+/.codex-test-temp/
+/.codex-source-*.py
+
+# Private local files
+/github-recovery-codes*.txt
+.env
+.env.*
+*.pem
+*.key
+.superpowers/
+*.tif
+*.tiff
+*.gpkg
+*.gpkg-*
+*.qgs
+*.qgz
+*.npz
+*.zip
+*.exe
 
 # Root-level working notes copied into docs/
 /项目总说明.md
@@ -34,6 +54,8 @@ ceshi/
 /记录.md
 
 # GIS data and large local datasets
+/data/
+/Basics_new/
 *.asc
 *.shp
 *.shx

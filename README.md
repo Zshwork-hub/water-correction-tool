@@ -1,10 +1,10 @@
-# 水系订正工具
+# 水系订正工具 · Windows 桌面版
 
-水系订正工具是一个 Windows 桌面应用，用于对河道 ASC 栅格和 D8 流向 ASC 栅格进行人工可视化订正，并以 SHP 水系线作为参考。
+在地图上对照 SHP 河流线，逐格修订河道和 D8 流向，保存项目、恢复历史或导出 ASC。
 
-当前稳定发布：V2.2.0
+**[下载桌面版 V2.2.0](https://github.com/Zshwork-hub/water-correction-tool/releases/tag/v2.2.0)** · [QGIS 插件与诊断工具](https://github.com/Zshwork-hub/water-correction-tool/tree/main)
 
-V2.2.0 是维护稳定版本，重点是代码维护、状态统一、渲染拆分和项目持久化测试加固。本地 EXE 打包和 smoke test 已通过。
+本分支 `desktop` 保留桌面端及发布后的维护改动。需要与正式版 EXE 对应的源码时，请使用 [v2.2.0 标签](https://github.com/Zshwork-hub/water-correction-tool/tree/v2.2.0)。
 
 ## 主要功能
 
@@ -31,7 +31,8 @@ python water_correction_tool.py
 - `water_correction_tool.py`：根目录启动入口。
 - `water_tool/`：桌面应用业务代码包。
 - `tests/`：轻量自动回归测试。
-- `docs/`：项目说明、发布说明和维护计划。
+- `docs/`：桌面版说明、历代发布资料、算法研究与设计记录。
+- `data/`：本地数据，不随仓库分发。
 
 ## 依赖安装
 
@@ -44,7 +45,7 @@ pip install -r requirements.txt
 ## 打包
 
 ```powershell
-python -m PyInstaller water_correction_tool_v2_1.spec --noconfirm
+python -m PyInstaller water_correction_tool_v2_2.spec --noconfirm
 ```
 
 当前已验证的发布文件：
@@ -53,10 +54,10 @@ python -m PyInstaller water_correction_tool_v2_1.spec --noconfirm
 dist\水系订正工具_V2.2.0.exe
 ```
 
-V2.2 发布前请参考：
+V2.2 桌面版验证资料：
 
-- `docs/V2.2工作流测试清单.md`
-- `docs/V2.2发布说明.md`
+- [工作流测试清单](docs/desktop/v2.2/V2.2工作流测试清单.md)
+- [发布说明](docs/desktop/v2.2/V2.2发布说明.md)
 
 ## 项目保存与导出
 
@@ -85,14 +86,8 @@ V2.2 发布前请参考：
 
 ## 文档
 
-- `docs/项目总说明.md`
-- `docs/V2.1工作流测试清单.md`
-- `docs/V2.1发布说明.md`
-- `docs/V2.1打包发布清单.md`
-- `docs/V2.2需求池.md`
-- `docs/V2.2维护总结.md`
-- `docs/V2.2工作流测试清单.md`
-- `docs/V2.2发布说明.md`
-- `docs/V2.3_DEM辅助方案.md`
-- `docs/V2.0发布说明.md`
-- `docs/V2.0审查与优化记录.md`
+- [桌面版项目总说明](docs/项目总说明.md)
+- [桌面版 V2.0](docs/desktop/v2.0/) · [V2.1](docs/desktop/v2.1/) · [V2.2](docs/desktop/v2.2/)
+- [DEM 辅助研究](docs/research/V2.3_DEM辅助方案.md) · [历史设计与实施计划](docs/superpowers/)
+
+批量修改流向后建议复查下游路径。需要检查闭环和汇流范围时，可以搭配主分支的 [Hydro D8 插件](https://github.com/Zshwork-hub/water-correction-tool) 使用。
